@@ -649,6 +649,14 @@ function renderHome() {
   $('hclubs').innerHTML = clubs.sort(byClub).map(c => `<button type="button" class="hclub" data-club="${esc(c)}">${avatar(c)}<div><div class="name">${esc(c)}</div>${pinLine(villageOf(c))}</div></button>`).join('');
   drawIsland();
 }
+// Χριστουγεννιάτικο σκουφάκι στη Χίο: εμφανίζεται μόνο του 1 Δεκεμβρίου – 7 Ιανουαρίου
+const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7);
+const SANTA_HAT = `<g class="hat" transform="rotate(-4 84 8)" aria-hidden="true">
+  <path fill="#d3322f" d="M38 6C42-22 62-48 92-50C118-51 138-36 146-14C136-22 128-24 121-22C127-13 130-4 131 6Z"/>
+  <path fill="#a82224" d="M121-22C127-13 130-4 131 6L118 6C119-8 114-22 102-32C109-30 116-27 121-22Z"/>
+  <circle cx="147" cy="-10" r="9.5" fill="#fff" stroke="#d5e3e8"/>
+  <rect x="30" y="-1" width="109" height="19" rx="9.5" fill="#fff" stroke="#d5e3e8"/>
+</g>`;
 // Σιλουέτα της Χίου με τους χώρους δραστηριοτήτων, από το chios.geojson
 function drawIsland() {
   geo.then(g => {
@@ -661,8 +669,9 @@ function drawIsland() {
     const P = (lon, lat) => [((lon * k - x0) * s).toFixed(1), ((y1 - lat) * s).toFixed(1)];
     const d = 'M' + ring.map(c => P(c[0], c[1]).join(',')).join('L') + 'Z';
     const spots = [...new Map(rows.map(r => [r.lat + ',' + r.lon, r])).values()];
-    $('island').innerHTML = `<svg viewBox="-6 -6 ${W + 12} ${(H + 12).toFixed(1)}" role="img" aria-label="Χάρτης της Χίου με τους χώρους δραστηριοτήτων"><path class="land" d="${d}"/>` +
-      spots.map((r, i) => { const [x, y] = P(r.lon, r.lat); return `<circle class="ring" cx="${x}" cy="${y}" r="4" style="animation-delay:${(i * .35).toFixed(2)}s"/><circle class="spot" cx="${x}" cy="${y}" r="4"/>`; }).join('') + '</svg>';
+    const hat = isXmas(), top = hat ? 34 : 6; // χώρος πάνω από το νησί για το σκουφάκι
+    $('island').innerHTML = `<svg viewBox="-6 ${-top} ${W + 12} ${(H + top + 6).toFixed(1)}" role="img" aria-label="Χάρτης της Χίου με τους χώρους δραστηριοτήτων"><path class="land" d="${d}"/>` +
+      spots.map((r, i) => { const [x, y] = P(r.lon, r.lat); return `<circle class="ring" cx="${x}" cy="${y}" r="4" style="animation-delay:${(i * .35).toFixed(2)}s"/><circle class="spot" cx="${x}" cy="${y}" r="4"/>`; }).join('') + (hat ? SANTA_HAT : '') + '</svg>';
   });
 }
 const allClubs = () => [...new Set([...profiles.keys(), ...rows.map(r => r.club)])];
