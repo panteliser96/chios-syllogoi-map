@@ -205,6 +205,8 @@
   #profile .acts { border-top: 0; padding-top: 0; margin-top: 0; margin-bottom: -6px; }
   body.in-profile aside header, body.in-profile #list { display: none; }
   .brand > div { min-width: 0; }
+  .brand { position: relative; }
+  .brand .brand-hat { position: absolute; left: -9px; top: -8px; width: 34px; height: 20px; padding: 0; border-radius: 0; background: none; overflow: visible; transform: rotate(-16deg); }
   .add { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--accent); background: var(--accent-soft); transition: background .15s, color .15s; }
   .add svg { width: 18px; height: 18px; padding: 0; background: none; color: inherit; border-radius: 0; }
   .add:hover, .add:focus-visible { background: var(--accent); color: #fff; outline: none; }
@@ -254,6 +256,7 @@
     .dgrid { grid-template-columns: 1fr; gap: 10px; }
     .dcard { padding: 14px; gap: 10px; }
     .brand svg { width: 30px; height: 30px; padding: 7px; border-radius: 9px; }
+    .brand .brand-hat { left: -7px; top: -6px; width: 27px; height: 16px; }
     h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tagline { display: none; }
     .add { width: 30px; height: 30px; }
@@ -657,6 +660,8 @@ const SANTA_HAT = `<g class="hat" transform="rotate(-4 84 8)" aria-hidden="true"
   <circle cx="147" cy="-10" r="9.5" fill="#fff" stroke="#d5e3e8"/>
   <rect x="30" y="-1" width="109" height="19" rx="9.5" fill="#fff" stroke="#d5e3e8"/>
 </g>`;
+// Το ίδιο σκουφάκι στο λογότυπο της μπάρας (φαίνεται και σε κινητά)
+if (isXmas()) document.querySelector('.topbar .brand').insertAdjacentHTML('beforeend', `<svg class="brand-hat" viewBox="26 -54 134 78" aria-hidden="true">${SANTA_HAT}</svg>`);
 // Σιλουέτα της Χίου με τους χώρους δραστηριοτήτων, από το chios.geojson
 function drawIsland() {
   geo.then(g => {
